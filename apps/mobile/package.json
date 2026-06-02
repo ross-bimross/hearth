@@ -1,5 +1,5 @@
 {
-  "name": "@hearth/mobile",
+  "name": "@roost/mobile",
   "version": "0.0.1",
   "private": true,
   "main": "expo-router/entry",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hearth/shared": "workspace:*",
+    "@roost/shared": "workspace:*",
     "expo": "~52.0.0",
     "expo-router": "~4.0.0",
     "expo-share-extension": "^2.0.0",

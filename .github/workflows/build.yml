@@ -40,8 +40,8 @@ jobs:
           file: apps/api/Dockerfile
           push: true
           tags: |
-            geeemoney/hearth:${{ github.ref_name }}
-            geeemoney/hearth:latest
+            geeemoney/roost:${{ github.ref_name }}
+            geeemoney/roost:latest
 
   gitops-release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -49,11 +49,11 @@ jobs:
     uses: BimRoss/.github/.github/workflows/gitops-release.yml@v1
     secrets: inherit
     with:
-      app_slug: hearth
+      app_slug: roost
       version: ${{ github.ref_name }}
       target_env: ""
       images: |
-        geeemoney/hearth
+        geeemoney/roost
       manifest_paths: |
-        admin/apps/hearth/deployment.yaml
-      commit_subject: "release(hearth): bump to ${{ github.ref_name }}"
+        admin/apps/roost/deployment.yaml
+      commit_subject: "release(roost): bump to ${{ github.ref_name }}"

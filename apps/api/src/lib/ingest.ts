@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { PrismaClient } from "@prisma/client";
-import type { IngestionSource } from "@hearth/shared";
+import type { IngestionSource } from "@roost/shared";
 
 const prisma = new PrismaClient();
 const anthropic = new Anthropic();

@@ -1,8 +1,8 @@
-# Hearth
+# Roost
 
 **Family memory & coordination infrastructure.**
 
-Hearth turns the messages, photos, and caregiver updates families already generate into a continuously updated understanding of their child — a longitudinal timeline, developmental synthesis, and shared coordination layer for the whole care team.
+Roost turns the messages, photos, and caregiver updates families already generate into a continuously updated understanding of their child — a longitudinal timeline, developmental synthesis, and shared coordination layer for the whole care team.
 
 ## Architecture
 

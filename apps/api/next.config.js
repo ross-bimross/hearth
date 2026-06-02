@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
-  transpilePackages: ["@hearth/shared"],
+  transpilePackages: ["@roost/shared"],
   experimental: { typedRoutes: true },
 };

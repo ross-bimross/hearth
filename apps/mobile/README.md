@@ -1,4 +1,4 @@
-# @hearth/mobile
+# @roost/mobile
 
 Expo (React Native) app. Owns:
 

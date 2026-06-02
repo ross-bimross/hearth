@@ -4,13 +4,13 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: hearth
+      POSTGRES_DB: roost
     ports:
       - "5432:5432"
     volumes:
-      - hearth-pgdata:/var/lib/postgresql/data
+      - roost-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d hearth"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d roost"]
       interval: 2s
       timeout: 3s
       retries: 20
@@ -21,7 +21,7 @@ services:
       dockerfile: apps/api/Dockerfile
       target: dev
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/hearth
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/roost
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}
       TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
       TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
@@ -37,4 +37,4 @@ services:
       - ./packages/shared/src:/app/packages/shared/src
 
 volumes:
-  hearth-pgdata:
+  roost-pgdata:
