@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Child {
+  id          String   @id @default(cuid())
+  name        String
+  dateOfBirth DateTime
+  createdAt   DateTime @default(now())
+
+  careTeam CareTeamMember[]
+  events   ChildEvent[]
+  briefs   Brief[]
+}
+
+model CareTeamMember {
+  id      String  @id @default(cuid())
+  childId String
+  name    String
+  role    String
+  phone   String? @unique
+  email   String?
+
+  child  Child        @relation(fields: [childId], references: [id])
+  events ChildEvent[]
+}
+
+model ChildEvent {
+  id              String   @id @default(cuid())
+  childId         String
+  authorId        String?
+  kind            String
+  occurredAt      DateTime
+  source          String
+  sourceMessageId String?
+  data            Json
+  rawText         String?
+  createdAt       DateTime @default(now())
+
+  child  Child           @relation(fields: [childId], references: [id])
+  author CareTeamMember? @relation(fields: [authorId], references: [id])
+
+  @@index([childId, occurredAt])
+  @@index([childId, kind, occurredAt])
+}
+
+model Brief {
+  id        String   @id @default(cuid())
+  childId   String
+  kind      String // "morning" | "trip" | "weekly"
+  forDate   DateTime
+  content   Json
+  createdAt DateTime @default(now())
+
+  child Child @relation(fields: [childId], references: [id])
+}
